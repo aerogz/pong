@@ -1,2 +1,2 @@
 # pong
-Godot. 
+Made in Godot. First ever godot project

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dawp87urduatm"]
+
+[ext_resource type="Script" uid="uid://dlm7yhfwi31br" path="res://src/players/p1/player_1.gd" id="1_to3yd"]
+
+[sub_resource type="Gradient" id="Gradient_to3yd"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_eewff"]
+gradient = SubResource("Gradient_to3yd")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dwcwl"]
+size = Vector2(15.749998, 112)
+
+[node name="Player1" type="CharacterBody2D" unique_id=2092803527]
+motion_mode = 1
+script = ExtResource("1_to3yd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=619455864]
+rotation = 1.5707964
+scale = Vector2(0.43704802, 16.057829)
+texture = SubResource("GradientTexture1D_eewff")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1720786939]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1205523706]
+shape = SubResource("RectangleShape2D_dwcwl")

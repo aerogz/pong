@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://3cnkjwdh8hin"]
+
+[ext_resource type="Script" uid="uid://b7l2g8o6qf5g7" path="res://src/game_manager.gd" id="1_3cfgd"]
+[ext_resource type="PackedScene" uid="uid://dawp87urduatm" path="res://src/players/p1/player_1.tscn" id="1_eewff"]
+[ext_resource type="PackedScene" uid="uid://bwo8i7pgeq280" path="res://src/players/p2/player_2.tscn" id="2_gh0ne"]
+[ext_resource type="PackedScene" uid="uid://cqqnlva0if6md" path="res://src/ball/ball.tscn" id="3_5q4o7"]
+[ext_resource type="PackedScene" uid="uid://owhpo16c1afu" path="res://src/UI/overlay.tscn" id="4_fyndt"]
+[ext_resource type="PackedScene" uid="uid://dxnqdxwv8y0nw" path="res://src/UI/esc_scene.tscn" id="6_kmhfv"]
+
+[sub_resource type="Gradient" id="Gradient_ts572"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0dkig"]
+gradient = SubResource("Gradient_ts572")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5q4o7"]
+size = Vector2(894, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfgd"]
+size = Vector2(20, 768)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fyndt"]
+size = Vector2(144, 10)
+
+[node name="Main" type="Node2D" unique_id=964031427]
+
+[node name="GameManager" type="Node" parent="." unique_id=1237087677]
+unique_name_in_owner = true
+script = ExtResource("1_3cfgd")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=357086014]
+position = Vector2(4.0000277, 0)
+scale = Vector2(8.96875, 1296)
+texture = SubResource("GradientTexture1D_0dkig")
+
+[node name="Player1" parent="." unique_id=2092803527 instance=ExtResource("1_eewff")]
+position = Vector2(-432, 0)
+
+[node name="Player2" parent="." unique_id=384738729 instance=ExtResource("2_gh0ne")]
+position = Vector2(432, 0)
+
+[node name="Camera" type="Node2D" parent="." unique_id=1750554564]
+
+[node name="Camera2D" type="Camera2D" parent="Camera" unique_id=541314246]
+
+[node name="Ball" parent="." unique_id=509942185 instance=ExtResource("3_5q4o7")]
+
+[node name="BounceArea" type="Area2D" parent="." unique_id=1816145579]
+position = Vector2(1, -328)
+
+[node name="Up" type="CollisionShape2D" parent="BounceArea" unique_id=1757844973]
+position = Vector2(-1, -8)
+shape = SubResource("RectangleShape2D_5q4o7")
+
+[node name="Bottom" type="CollisionShape2D" parent="BounceArea" unique_id=2074703070]
+position = Vector2(0, 664)
+shape = SubResource("RectangleShape2D_5q4o7")
+
+[node name="DeathZone1" type="Area2D" parent="." unique_id=1284548501]
+position = Vector2(1, -328)
+
+[node name="Left" type="CollisionShape2D" parent="DeathZone1" unique_id=1404105399]
+position = Vector2(-601, 328)
+shape = SubResource("RectangleShape2D_3cfgd")
+
+[node name="LeftUp" type="CollisionShape2D" parent="DeathZone1" unique_id=660158794]
+position = Vector2(-521, -8)
+shape = SubResource("RectangleShape2D_fyndt")
+
+[node name="LeftBottom" type="CollisionShape2D" parent="DeathZone1" unique_id=1338314481]
+position = Vector2(-521, 664)
+shape = SubResource("RectangleShape2D_fyndt")
+
+[node name="DeathZone2" type="Area2D" parent="." unique_id=438035466]
+position = Vector2(600, 0)
+
+[node name="Right" type="CollisionShape2D" parent="DeathZone2" unique_id=2121998291]
+shape = SubResource("RectangleShape2D_3cfgd")
+
+[node name="LeftUp" type="CollisionShape2D" parent="DeathZone2" unique_id=801149132]
+position = Vector2(-80, -336)
+shape = SubResource("RectangleShape2D_fyndt")
+
+[node name="LeftUp2" type="CollisionShape2D" parent="DeathZone2" unique_id=1512529666]
+position = Vector2(-80, 336)
+shape = SubResource("RectangleShape2D_fyndt")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=202911041]
+unique_name_in_owner = true
+layer = 5
+follow_viewport_enabled = true
+
+[node name="Overlay" parent="UI" unique_id=1155840776 instance=ExtResource("4_fyndt")]
+z_index = 100
+offset_left = -576.0
+offset_top = -320.0
+offset_right = -576.0
+offset_bottom = -320.0
+
+[node name="EscScene" parent="UI" unique_id=579818075 instance=ExtResource("6_kmhfv")]
+visible = false
+offset_left = -576.0
+offset_top = -320.0
+offset_right = -576.0
+offset_bottom = -320.0
+
+[connection signal="refresh1" from="GameManager" to="UI/Overlay" method="_on_game_manager_refresh_1"]
+[connection signal="refresh2" from="GameManager" to="UI/Overlay" method="_on_game_manager_refresh_2"]
+[connection signal="body_entered" from="Player1/Area2D" to="Ball" method="_on_player1_entered"]
+[connection signal="body_entered" from="Player2/Area2D" to="Ball" method="_on_player2_entered"]
+[connection signal="player1_missed" from="Ball" to="GameManager" method="_on_player_1_missed"]
+[connection signal="player1_scored" from="Ball" to="GameManager" method="_on_player_1_scored"]
+[connection signal="player2_missed" from="Ball" to="GameManager" method="_on_player_2_missed"]
+[connection signal="player2_scored" from="Ball" to="GameManager" method="_on_player_2_scored"]
+[connection signal="body_entered" from="BounceArea" to="Ball" method="_on_bounce_area_entered"]
+[connection signal="body_entered" from="DeathZone1" to="Ball" method="_on_death_zone_1_entered"]
+[connection signal="body_entered" from="DeathZone2" to="Ball" method="_on_death_zone_2_entered"]
+[connection signal="back_to_game" from="UI/EscScene" to="GameManager" method="_on_esc_scene_back_to_game"]
+
+[editable path="Player1"]
+[editable path="Player2"]
